@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Preeyaporn Muangjai — graphic  Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F7F5F0;
+  --bg2: #EDEAE3;
+  --ink: #1A1916;
+  --ink2: #6B6860;
+  --ink3: #9E9C96;
+  --accent: #2D5BE3;
+  --accent2: #E8593C;
+  --white: #FFFFFF;
+  --radius: 16px;
+  --radius-sm: 8px;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.25rem 3rem;
+  background: rgba(247,245,240,0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(26,25,22,0.08);
+}
+.nav-logo { font-family: 'DM Serif Display', serif; font-size: 1.1rem; letter-spacing: -0.01em; }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a { font-size: 0.85rem; color: var(--ink2); text-decoration: none; font-weight: 400; transition: color 0.2s; }
+.nav-links a:hover { color: var(--ink); }
+.nav-cta {
+  font-size: 0.82rem; font-weight: 500;
+  background: var(--ink); color: var(--bg);
+  padding: 0.5rem 1.25rem; border-radius: 100px;
+  text-decoration: none; transition: background 0.2s;
+}
+.nav-cta:hover { background: var(--accent); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 0; padding-top: 80px;
+}
+.hero-left {
+  padding: 5rem 3rem 5rem 4rem;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.75rem; font-weight: 500; letter-spacing: 0.06em;
+  color: var(--accent); text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+.hero-tag::before {
+  content: ''; width: 6px; height: 6px;
+  border-radius: 50%; background: var(--accent);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2.8rem, 5vw, 4.2rem);
+  line-height: 1.08; letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+}
+h1 em { font-style: italic; color: var(--accent2); }
+.hero-desc {
+  font-size: 1rem; color: var(--ink2); line-height: 1.75;
+  max-width: 420px; margin-bottom: 2.5rem;
+}
+.hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-primary {
+  font-size: 0.875rem; font-weight: 500;
+  background: var(--ink); color: var(--bg);
+  padding: 0.75rem 1.75rem; border-radius: 100px;
+  text-decoration: none; transition: all 0.2s;
+}
+.btn-primary:hover { background: var(--accent); transform: translateY(-1px); }
+.btn-outline {
+  font-size: 0.875rem; font-weight: 400;
+  background: transparent; color: var(--ink);
+  padding: 0.75rem 1.75rem; border-radius: 100px;
+  border: 1px solid rgba(26,25,22,0.25);
+  text-decoration: none; transition: all 0.2s;
+}
+.btn-outline:hover { border-color: var(--ink); }
+.hero-right {
+  background: var(--bg2);
+  border-left: 1px solid rgba(26,25,22,0.08);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 3rem;
+  position: relative; overflow: hidden;
+}
+.hero-cards { display: flex; flex-direction: column; gap: 12px; }
+.hero-card {
+  background: var(--white);
+  border-radius: var(--radius); padding: 1.25rem 1.5rem;
+  border: 1px solid rgba(26,25,22,0.06);
+  transform: translateX(0); transition: transform 0.3s;
+}
+.hero-card:hover { transform: translateX(-4px); }
+.hero-card-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink3); margin-bottom: 6px; }
+.hero-card-val { font-size: 0.95rem; font-weight: 500; }
+.hero-card.accent { background: var(--accent); color: white; }
+.hero-card.accent .hero-card-label { color: rgba(255,255,255,0.65); }
+.hero-avatar {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: var(--ink); color: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'DM Serif Display', serif; font-size: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+/* ── SECTIONS ── */
+section { padding: 6rem 4rem; }
+.section-tag {
+  font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--ink3); font-weight: 500; margin-bottom: 1rem;
+}
+h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1; letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+}
+h2 em { font-style: italic; color: var(--accent2); }
+
+/* ── ABOUT ── */
+#about { background: var(--white); }
+.about-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 5rem; align-items: start; }
+.about-text { font-size: 1.05rem; color: var(--ink2); line-height: 1.85; margin-bottom: 2rem; }
+.about-text strong { color: var(--ink); font-weight: 500; }
+.about-facts { display: flex; flex-direction: column; gap: 1rem; }
+.fact {
+  display: flex; gap: 1rem; align-items: flex-start;
+  padding: 1rem 1.25rem;
+  border: 1px solid rgba(26,25,22,0.08); border-radius: var(--radius-sm);
+}
+.fact-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 2px; }
+.fact-body { flex: 1; }
+.fact-title { font-size: 0.9rem; font-weight: 500; margin-bottom: 2px; }
+.fact-sub { font-size: 0.8rem; color: var(--ink3); }
+
+/* ── SKILLS ── */
+#skills { background: var(--bg); }
+.skills-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+.skill-group { margin-bottom: 2rem; }
+.skill-group-title { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink3); margin-bottom: 1.25rem; font-weight: 500; }
+.skill-item { margin-bottom: 1.25rem; }
+.skill-header { display: flex; justify-content: space-between; font-size: 0.875rem; margin-bottom: 8px; }
+.skill-level { font-size: 0.75rem; color: var(--ink3); }
+.skill-bar { height: 3px; background: rgba(26,25,22,0.1); border-radius: 2px; overflow: hidden; }
+.skill-fill { height: 100%; border-radius: 2px; background: var(--ink); transition: width 1.2s cubic-bezier(0.4,0,0.2,1); }
+
+/* ── WORK ── */
+#work { background: var(--white); }
+.work-grid { display: flex; flex-direction: column; gap: 2rem; margin-top: 3rem; }
+.case-study {
+  border: 1px solid rgba(26,25,22,0.08);
+  border-radius: var(--radius); overflow: hidden;
+  transition: border-color 0.2s, transform 0.2s;
+  cursor: pointer;
+}
+.case-study:hover { border-color: rgba(26,25,22,0.2); transform: translateY(-2px); }
+.cs-header { display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center; padding: 2rem 2.5rem; }
+.cs-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 0.75rem; }
+.cs-tag {
+  font-size: 0.72rem; padding: 3px 10px; border-radius: 100px;
+  background: var(--bg2); color: var(--ink2);
+}
+.cs-title { font-size: 1.35rem; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 0.5rem; }
+.cs-sub { font-size: 0.875rem; color: var(--ink2); line-height: 1.6; }
+.cs-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 3.5rem; color: rgba(26,25,22,0.08);
+  line-height: 1; flex-shrink: 0;
+}
+.cs-body { padding: 0 2.5rem 2rem; }
+.cs-divider { height: 1px; background: rgba(26,25,22,0.06); margin-bottom: 1.5rem; }
+.cs-sections { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-bottom: 1.5rem; }
+.cs-section-title { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink3); margin-bottom: 0.5rem; font-weight: 500; }
+.cs-section-text { font-size: 0.875rem; color: var(--ink2); line-height: 1.6; }
+.cs-outcomes { display: flex; gap: 1rem; flex-wrap: wrap; }
+.outcome {
+  flex: 1; min-width: 100px;
+  padding: 1rem; border-radius: var(--radius-sm);
+  background: var(--bg); text-align: center;
+}
+.outcome-num { font-size: 1.5rem; font-weight: 500; margin-bottom: 4px; }
+.outcome-label { font-size: 0.75rem; color: var(--ink3); line-height: 1.4; }
+.cs-accent { border-left: 3px solid var(--accent); }
+.cs-accent2 { border-left: 3px solid var(--accent2); }
+
+/* ── EXPERIENCE ── */
+#exp { background: var(--bg); }
+.exp-list { margin-top: 3rem; display: flex; flex-direction: column; gap: 0; }
+.exp-item {
+  display: grid; grid-template-columns: 160px 1fr;
+  gap: 2rem; padding: 2rem 0;
+  border-bottom: 1px solid rgba(26,25,22,0.08);
+}
+.exp-item:last-child { border-bottom: none; }
+.exp-year { font-size: 0.8rem; color: var(--ink3); padding-top: 3px; }
+.exp-role { font-size: 1rem; font-weight: 500; margin-bottom: 4px; }
+.exp-company { font-size: 0.875rem; color: var(--ink2); margin-bottom: 0.75rem; }
+.exp-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.exp-tag {
+  font-size: 0.72rem; padding: 2px 8px; border-radius: 100px;
+  border: 1px solid rgba(26,25,22,0.12); color: var(--ink2);
+}
+
+/* ── CONTACT ── */
+#contact { background: var(--ink); color: var(--bg); }
+#contact .section-tag { color: rgba(247,245,240,0.4); }
+#contact h2 { color: var(--bg); }
+#contact h2 em { color: #87A7FF; }
+.contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; margin-top: 3rem; }
+.contact-text { font-size: 1rem; color: rgba(247,245,240,0.6); line-height: 1.75; margin-bottom: 2rem; }
+.contact-items { display: flex; flex-direction: column; gap: 1rem; }
+.contact-item { display: flex; align-items: center; gap: 1rem; }
+.contact-icon {
+  width: 40px; height: 40px; border-radius: var(--radius-sm);
+  border: 1px solid rgba(247,245,240,0.12);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; flex-shrink: 0;
+}
+.contact-detail {}
+.contact-label { font-size: 0.72rem; color: rgba(247,245,240,0.4); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 2px; }
+.contact-val { font-size: 0.9rem; }
+.contact-right { }
+.available-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(247,245,240,0.08); border: 1px solid rgba(247,245,240,0.12);
+  border-radius: 100px; padding: 0.5rem 1rem;
+  font-size: 0.8rem; color: rgba(247,245,240,0.7);
+  margin-bottom: 2rem;
+}
+.available-dot { width: 6px; height: 6px; border-radius: 50%; background: #4ADE80; animation: pulse 2s infinite; }
+.big-email {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+  color: var(--bg); line-height: 1.3;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(247,245,240,0.2);
+  padding-bottom: 0.5rem; display: block; margin-bottom: 2rem;
+  transition: color 0.2s;
+}
+.big-email:hover { color: #87A7FF; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--ink); color: rgba(247,245,240,0.3);
+  padding: 1.5rem 4rem; font-size: 0.8rem;
+  display: flex; justify-content: space-between; align-items: center;
+  border-top: 1px solid rgba(247,245,240,0.06);
+}
+
+/* ── ANIMATIONS ── */
+.fade-up {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .hero-left { padding: 3rem 1.5rem; }
+  section { padding: 4rem 1.5rem; }
+  .about-grid, .skills-layout, .contact-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+  .cs-header { grid-template-columns: 1fr; }
+  .cs-num { display: none; }
+  .cs-sections { grid-template-columns: 1fr; gap: 1rem; }
+  .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+  footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">Preeyaporn M.</span>
+  <ul class="nav-links">
+    <li><a href="#about">เกี่ยวกับ</a></li>
+    <li><a href="#skills">ทักษะ</a></li>
+    <li><a href="#work">ผลงาน</a></li>
+    <li><a href="#exp">ประสบการณ์</a></li>
+    <li><a href="#contact">ติดต่อ</a></li>
+  </ul>
+  <a href="mailto:Nortbam18@gmail.com" class="nav-cta">ติดต่อฉัน</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <span class="hero-tag">พร้อมรับงาน · กรุงเทพฯ</span>
+    <h1>graphic <br>Designer &<br><em>Visual Creator</em></h1>
+    <p class="hero-desc">ออกแบบประสบการณ์ผู้ใช้ที่เข้าใจง่ายและสวยงาม บนพื้นฐาน Medical Media และ Visual Design </p>
+    <div class="hero-btns">
+      <a href="#work" class="btn-primary">ดูผลงาน</a>
+      <a href="#contact" class="btn-outline">ติดต่อฉัน</a>
+      <a href="https://canva.link/lvhzc9h3dh10ccd" target="_blank" class="btn-outline">⬇ Photography Portfolio</a>
+      <a href="https://canva.link/8fm3krtvqc6fwnu" target="_blank" class="btn-outline">⬇ Portfolio</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-avatar">PM</div>
+    <div class="hero-cards">
+      <div class="hero-card accent">
+        <div class="hero-card-label">ตำแหน่งที่สนใจ</div>
+        <div class="hero-card-val">graphic  Designer</div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-label">การศึกษา</div>
+        <div class="hero-card-val">KMUTT · Medical Media 2020–2025</div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-label">ทักษะหลัก</div>
+        <div class="hero-card-val">Figma · Illustrator · Photoshop</div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-label">โปรเจกต์</div>
+        <div class="hero-card-val"> 8 ผลงาน  </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid fade-up">
+    <div>
+      <div class="section-tag">เกี่ยวกับฉัน</div>
+      <h2>ทั้ง<em>ศาสตร์</em><br>และศิลป์</h2>
+      <p class="about-text" style="margin-top:1.5rem">
+        ฉันเป็น <strong>Visual Designer</strong> ที่กำลังก้าวสู่สาย <strong>UX/UI</strong> อย่างเต็มตัว ด้วยพื้นฐานด้าน Medical Media  ทำให้ฉันเข้าใจดีว่าการออกแบบที่ดีต้องสื่อสารได้ชัดเจน ใช้งานได้จริง และตอบโจทย์ผู้ใช้เสมอ
+        <br><br>
+        ประสบการณ์ที่ผ่านมาครอบคลุมตั้งแต่ <strong>AR Application</strong>, <strong>Branding & Packaging</strong>, <strong>Photography</strong> ไปจนถึง <strong>Video Production</strong> ทำให้ฉันมองภาพรวมของ Product ได้ครบทุกมิติ
+      </p>
+    </div>
+    <div class="about-facts">
+      <div class="fact">
+        <span class="fact-icon">🎓</span>
+        <div class="fact-body">
+          <div class="fact-title">KMUTT</div>
+          <div class="fact-sub">สถาปัตยกรรมศาสตร์ฯ · มีเดียทางการแพทย์ · 2020–2025 · GPA 2.86</div>
+        </div>
+      </div>
+      <div class="fact">
+        <span class="fact-icon">📍</span>
+        <div class="fact-body">
+          <div class="fact-title">ห้วยขวาง, กรุงเทพฯ</div>
+          <div class="fact-sub">พร้อม Onsite และ Remote</div>
+        </div>
+      </div>
+      <div class="fact">
+        <span class="fact-icon">💡</span>
+        <div class="fact-body">
+          <div class="fact-title">สนใจ</div>
+          <div class="fact-sub">UX Research, Graphic Design, Photographer</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-tag">ทักษะ</div>
+  <h2>สิ่งที่<em>ทำได้</em></h2>
+  <div class="skills-layout fade-up" style="margin-top:3rem">
+    <div>
+      <div class="skill-group">
+        <div class="skill-group-title">UX/UI Design</div>
+        <div class="skill-item">
+          <div class="skill-header"><span>Figma</span><span class="skill-level">ปานกลาง</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span>Wireframing & Prototyping</span><span class="skill-level">กำลังพัฒนา</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:50%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span>UI Layout & Design System</span><span class="skill-level">กำลังพัฒนา</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:45%"></div></div>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">3D & AR</div>
+        <div class="skill-item">
+          <div class="skill-header"><span>3D Modeling (Blender)</span><span class="skill-level">ปานกลาง</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:60%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span>AR Development (Unity)</span><span class="skill-level">พื้นฐาน</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:45%"></div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="skill-group">
+        <div class="skill-group-title">Visual Design</div>
+        <div class="skill-item">
+          <div class="skill-header"><span>Adobe Photoshop</span><span class="skill-level">แข็งแกร่ง</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span>Adobe Illustrator</span><span class="skill-level">แข็งแกร่ง</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span>Character & Graphic Design</span><span class="skill-level">แข็งแกร่ง</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Photography & Video</div>
+        <div class="skill-item">
+          <div class="skill-header"><span>Photography & Retouching</span><span class="skill-level">แข็งแกร่ง</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span>Video Editing</span><span class="skill-level">ปานกลาง</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="section-tag">ผลงาน</div>
+  <h2>Case <em>Studies</em></h2>
+  <div class="work-grid">
+
+    <!-- Case Study 1: ARMAR -->
+    <div class="case-study cs-accent fade-up">
+      <div class="cs-header">
+        <div>
+          <div class="cs-meta">
+            <span class="cs-tag">AR App</span>
+            <span class="cs-tag">UX Design</span>
+            <span class="cs-tag">3D Modeling</span>
+            <span class="cs-tag">Medical Education</span>
+          </div>
+          <div class="cs-title">ARMAR — AR กายวิภาคกระดูกแขน</div>
+          <div class="cs-sub">แอปพลิเคชัน Augmented Reality เพื่อการเรียนรู้กายวิภาคสำหรับนักศึกษาแพทย์ แก้ปัญหาการเรียนโครงสร้าง 3D จากสื่อ 2D แบบเดิม</div>
+        </div>
+        <div class="cs-num">01</div>
+      </div>
+      <div class="cs-body">
+        <div class="cs-divider"></div>
+        <div class="cs-sections">
+          <div>
+            <div class="cs-section-title">ปัญหา</div>
+            <div class="cs-section-text">นักศึกษาแพทย์เรียนกายวิภาค 3D จากหนังสือ 2D ทำให้นึกภาพยากและต้องพึ่งครูในห้องเรียนเท่านั้น</div>
+          </div>
+          <div>
+            <div class="cs-section-title">วิธีแก้</div>
+            <div class="cs-section-text">ออกแบบแอปที่สแกน AR เพื่อดู 3D Model กระดูกแขนพร้อมคำศัพท์กายวิภาค ใช้งานได้บน Android</div>
+          </div>
+          <div>
+            <div class="cs-section-title">บทบาท</div>
+            <div class="cs-section-text">UX/UI Designer + AR Developer · ทำคนเดียว · Figma, Unity, Blender</div>
+          </div>
+        </div>
+        <div class="cs-outcomes">
+          <div class="outcome">
+            <div class="outcome-num" style="color:#2D5BE3">4</div>
+            <div class="outcome-label">กระดูกในแอป</div>
+          </div>
+          <div class="outcome">
+            <div class="outcome-num" style="color:#2D5BE3">Android</div>
+            <div class="outcome-label">รองรับการใช้งานจริง</div>
+          </div>
+          <div class="outcome">
+            <div class="outcome-num" style="color:#2D5BE3">1 คน</div>
+            <div class="outcome-label">ทำทั้งหมดคนเดียว</div>
+          </div>
+        </div>
+        <div style="margin-top:1.25rem">
+          <a href="https://www.canva.com/design/DAHEYDloX9g/t9G7wM2WwjKxQBrAYPJtsw/edit?utm_content=DAHEYDloX9g&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;font-size:0.825rem;font-weight:500;color:#2D5BE3;border:1px solid rgba(45,91,227,0.25);padding:0.55rem 1.1rem;border-radius:100px;text-decoration:none;transition:all 0.2s;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            ดูผลงานจริงบน Canva
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Case Study 2: Rebrand -->
+    <div class="case-study cs-accent2 fade-up">
+      <div class="cs-header">
+        <div>
+          <div class="cs-meta">
+            <span class="cs-tag">Brand Identity</span>
+            <span class="cs-tag">Character Design</span>
+            <span class="cs-tag">Packaging</span>
+            <span class="cs-tag">งานกลุ่ม</span>
+          </div>
+          <div class="cs-title">รีแบรนด์ยาธาตุน้ำขาวตรากระต่ายบิน</div>
+          <div class="cs-sub">รีดีไซน์แบรนด์ยาสมุนไพรไทยด้วย Concept "ป่าเวทมนตร์แห่งการรักษา" เพื่อเข้าถึงวัยรุ่นและคนรุ่นใหม่</div>
+        </div>
+        <div class="cs-num">02</div>
+      </div>
+      <div class="cs-body">
+        <div class="cs-divider"></div>
+        <div class="cs-sections">
+          <div>
+            <div class="cs-section-title">ปัญหา</div>
+            <div class="cs-section-text">แบรนด์เดิมดูเก่าไม่ดึงดูดคนรุ่นใหม่ Mascot กระต่ายบินมี Potential แต่ยังไม่มี Story ที่ชัดเจน</div>
+          </div>
+          <div>
+            <div class="cs-section-title">วิธีแก้</div>
+            <div class="cs-section-text">ออกแบบ Character ใหม่ 3 ตัวพร้อม Personality ชัดเจน กำหนด Color Palette และ Key Visual ฉากป่าเวทมนตร์</div>
+          </div>
+          <div>
+            <div class="cs-section-title">บทบาท</div>
+            <div class="cs-section-text">Character Designer · งานกลุ่มในวิชาเรียน · Illustrator, Photoshop</div>
+          </div>
+        </div>
+        <div class="cs-outcomes">
+          <div class="outcome">
+            <div class="outcome-num" style="color:#E8593C">3</div>
+            <div class="outcome-label">Character ใหม่</div>
+          </div>
+          <div class="outcome">
+            <div class="outcome-num" style="color:#E8593C">5</div>
+            <div class="outcome-label">Color Palette ใหม่</div>
+          </div>
+          <div class="outcome">
+            <div class="outcome-num" style="color:#E8593C">New TG</div>
+            <div class="outcome-label">วัยรุ่น-ครอบครัว</div>
+          </div>
+        </div>
+        <div style="margin-top:1.25rem">
+          <a href="https://www.canva.com/design/DAG_ES0_9rA/wv_w1qeFOLOQkGep7UKP_g/edit?utm_content=DAG_ES0_9rA&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;font-size:0.825rem;font-weight:500;color:#E8593C;border:1px solid rgba(232,89,60,0.25);padding:0.55rem 1.1rem;border-radius:100px;text-decoration:none;transition:all 0.2s;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            ดูผลงานจริงบน Canva
+          </a>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Case Study 3: Juice Packaging -->
+    <div class="case-study fade-up" style="border-left:3px solid #3B6D11;">
+      <div class="cs-header">
+        <div>
+          <div class="cs-meta">
+            <span class="cs-tag">Packaging Design</span>
+            <span class="cs-tag">Character Design</span>
+            <span class="cs-tag">Color Palette</span>
+            <span class="cs-tag">โปรเจกต์ส่วนตัว</span>
+          </div>
+          <div class="cs-title">Juice Packaging Design — น้ำผลไม้เพื่อสุขภาพ</div>
+          <div class="cs-sub">ออกแบบบรรจุภัณฑ์น้ำผลไม้เพื่อสุขภาพตั้งแต่ต้นจนจบ ด้วย Character "ผลไม้มีชีวิต" ที่ทำให้สินค้า Health ดูมีบุคลิกและโดดเด่นบนชั้นวาง</div>
+        </div>
+        <div class="cs-num">03</div>
+      </div>
+      <div class="cs-body">
+        <div class="cs-divider"></div>
+        <div class="cs-sections">
+          <div>
+            <div class="cs-section-title">ปัญหา</div>
+            <div class="cs-section-text">น้ำผลไม้เพื่อสุขภาพส่วนใหญ่ดูน่าเบื่อและไม่โดดเด่น ผู้บริโภคกว่า 70% ตัดสินใจซื้อจากรูปลักษณ์ภายนอกก่อน</div>
+          </div>
+          <div>
+            <div class="cs-section-title">วิธีแก้</div>
+            <div class="cs-section-text">ออกแบบ Character ผลไม้มีชีวิต 3 ตัวพร้อม Tagline และ Color Palette ที่สื่อรสชาติได้ทันที ครบถึง Mockup 3D</div>
+          </div>
+          <div>
+            <div class="cs-section-title">บทบาท</div>
+            <div class="cs-section-text">Packaging Designer · โปรเจกต์ส่วนตัว · Illustrator, Photoshop</div>
+          </div>
+        </div>
+        <div style="margin-bottom:1.25rem;">
+          <div style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--ink3);margin-bottom:0.75rem;font-weight:500;">3 รสชาติ 3 บุคลิก</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+            <div style="background:#F0ECF8;border-radius:var(--radius-sm);padding:0.75rem;text-align:center;">
+              <div style="font-size:1.1rem;margin-bottom:4px;">🫐</div>
+              <div style="font-size:0.8rem;font-weight:500;color:#4A3080;">Antioxidant Juice</div>
+              <div style="font-size:0.72rem;color:#6040A8;margin-top:2px;">Defend Your Glow</div>
+            </div>
+            <div style="background:#FDF3E8;border-radius:var(--radius-sm);padding:0.75rem;text-align:center;">
+              <div style="font-size:1.1rem;margin-bottom:4px;">🍊</div>
+              <div style="font-size:0.8rem;font-weight:500;color:#C06010;">Morning Glow Juice</div>
+              <div style="font-size:0.72rem;color:#E07820;margin-top:2px;">Glow With Every Sip</div>
+            </div>
+            <div style="background:#EDF5EC;border-radius:var(--radius-sm);padding:0.75rem;text-align:center;">
+              <div style="font-size:1.1rem;margin-bottom:4px;">🥬</div>
+              <div style="font-size:0.8rem;font-weight:500;color:#1A5020;">Green Wakeup</div>
+              <div style="font-size:0.72rem;color:#2A6830;margin-top:2px;">Crisp Clean Classic</div>
+            </div>
+          </div>
+        </div>
+        <div class="cs-outcomes">
+          <div class="outcome">
+            <div class="outcome-num" style="color:#3B6D11">3</div>
+            <div class="outcome-label">รสชาติพร้อม Character ครบ</div>
+          </div>
+          <div class="outcome">
+            <div class="outcome-num" style="color:#3B6D11">Full</div>
+            <div class="outcome-label">Concept ถึง Mockup 3D</div>
+          </div>
+          <div class="outcome">
+            <div class="outcome-num" style="color:#3B6D11">Self</div>
+            <div class="outcome-label">ริเริ่มเองทั้งหมด</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Case Study 4: Coffee Mascot -->
+    <div class="case-study fade-up" style="border-left:3px solid #854F0B;">
+      <div class="cs-header">
+        <div>
+          <div class="cs-meta">
+            <span class="cs-tag">Character Design</span>
+            <span class="cs-tag">Brand Mascot</span>
+            <span class="cs-tag">Merchandise</span>
+          </div>
+          <div class="cs-title">มาสคอตร้านกาแฟ — Coffee Shop Character</div>
+          <div class="cs-sub">ออกแบบตัวมาสคอตสไตล์ Retro Cartoon สำหรับร้านกาแฟ พร้อม Merchandise เช่น แก้วกาแฟ พวงกุญแจ และสติ๊กเกอร์ เพื่อเพิ่มความน่าสนใจในการขาย</div>
+        </div>
+        <div class="cs-num">04</div>
+      </div>
+      <div class="cs-body">
+        <div class="cs-divider"></div>
+        <div class="cs-sections">
+          <div>
+            <div class="cs-section-title">โจทย์</div>
+            <div class="cs-section-text">ร้านกาแฟต้องการมาสคอตที่มีบุคลิกชัดเจน จดจำง่าย และนำไปใช้บน Merchandise ได้จริง</div>
+          </div>
+          <div>
+            <div class="cs-section-title">วิธีแก้</div>
+            <div class="cs-section-text">ออกแบบ Character สไตล์ 1930s Retro มีหลาย Pose และ Expression ออกแบบถึง Mockup Merchandise จริง</div>
+          </div>
+          <div>
+            <div class="cs-section-title">บทบาท</div>
+            <div class="cs-section-text">Character Designer · Illustrator, Photoshop</div>
+          </div>
+        </div>
+        <div class="cs-outcomes">
+          <div class="outcome"><div class="outcome-num" style="color:#854F0B">Retro</div><div class="outcome-label">สไตล์ 1930s Cartoon</div></div>
+          <div class="outcome"><div class="outcome-num" style="color:#854F0B">3+</div><div class="outcome-label">Merchandise Mockup</div></div>
+          <div class="outcome"><div class="outcome-num" style="color:#854F0B">Multi</div><div class="outcome-label">Pose & Expression</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Case Study 5: Bookmark + AR -->
+    <div class="case-study fade-up" style="border-left:3px solid #534AB7;">
+      <div class="cs-header">
+        <div>
+          <div class="cs-meta">
+            <span class="cs-tag">AR Design</span>
+            <span class="cs-tag">Illustration</span>
+            <span class="cs-tag">Print Design</span>
+          </div>
+          <div class="cs-title">ที่คั่นหนังสือ + AR ดอกไม้ — Flower Language Bookmark</div>
+          <div class="cs-sub">ออกแบบที่คั่นหนังสือที่มี AR สแกนแล้วแสดงข้อความความหมายของดอกไม้แต่ละชนิด ผสมผสาน Print Design กับ Digital Experience</div>
+        </div>
+        <div class="cs-num">05</div>
+      </div>
+      <div class="cs-body">
+        <div class="cs-divider"></div>
+        <div class="cs-sections">
+          <div>
+            <div class="cs-section-title">โจทย์</div>
+            <div class="cs-section-text">ออกแบบสื่อสิ่งพิมพ์ที่มีปฏิสัมพันธ์กับผู้ใช้มากกว่าแค่การอ่าน โดยใช้ AR เป็นสื่อกลาง</div>
+          </div>
+          <div>
+            <div class="cs-section-title">วิธีแก้</div>
+            <div class="cs-section-text">วาด Illustration ตัวละครผูกกับดอกไม้แต่ละชนิด เมื่อสแกน AR จะแสดงข้อความความหมายของดอกนั้น</div>
+          </div>
+          <div>
+            <div class="cs-section-title">บทบาท</div>
+            <div class="cs-section-text">Illustrator + AR Designer · วิชาเรียน · Illustrator, Unity</div>
+          </div>
+        </div>
+        <div class="cs-outcomes">
+          <div class="outcome"><div class="outcome-num" style="color:#534AB7">4</div><div class="outcome-label">ตัวละครดอกไม้ที่วาดเอง</div></div>
+          <div class="outcome"><div class="outcome-num" style="color:#534AB7">AR</div><div class="outcome-label">สแกนแสดง Flower Message</div></div>
+          <div class="outcome"><div class="outcome-num" style="color:#534AB7">Print</div><div class="outcome-label">ผลิตจริงเป็นสิ่งพิมพ์</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Case Study 6: GIVE AWAY Short Film -->
+    <div class="case-study fade-up" style="border-left:3px solid #1A1916;">
+      <div class="cs-header">
+        <div>
+          <div class="cs-meta">
+            <span class="cs-tag">Film Production</span>
+            <span class="cs-tag">Videographer</span>
+            <span class="cs-tag">งานกลุ่ม</span>
+          </div>
+          <div class="cs-title">GIVE AWAY I — หนังสั้น ของขวัญและการจากลา</div>
+          <div class="cs-sub">หนังสั้นที่สำรวจธีม "ของขวัญ" และ "การจากลา" ในมุมมองที่ซับซ้อน รับบทบาท Videographer และดูแลคุณภาพวิดีโอสำหรับการตัดต่อ</div>
+        </div>
+        <div class="cs-num">06</div>
+      </div>
+      <div class="cs-body">
+        <div class="cs-divider"></div>
+        <div class="cs-sections">
+          <div>
+            <div class="cs-section-title">บทบาท</div>
+            <div class="cs-section-text">Videographer — ถ่ายทำและดูแลคุณภาพวิดีโอสำหรับการตัดต่อในโปรเจกต์หนังสั้นระดับมหาวิทยาลัย</div>
+          </div>
+          <div>
+            <div class="cs-section-title">รายละเอียด</div>
+            <div class="cs-section-text">ฉายที่ Mini Theater KMUTT Bang Khun Thian ออกแบบ Poster และ Key Visual สำหรับแต่ละตัวละครด้วย</div>
+          </div>
+          <div>
+            <div class="cs-section-title">เครื่องมือ</div>
+            <div class="cs-section-text">Camera Operation · Premiere Pro · Photoshop (Poster Design)</div>
+          </div>
+        </div>
+        <div class="cs-outcomes">
+          <div class="outcome"><div class="outcome-num" style="color:#1A1916">Theater</div><div class="outcome-label">ฉายจริงใน Mini Theater KMUTT</div></div>
+          <div class="outcome"><div class="outcome-num" style="color:#1A1916">3</div><div class="outcome-label">Character Poster ออกแบบเอง</div></div>
+          <div class="outcome"><div class="outcome-num" style="color:#1A1916">Team</div><div class="outcome-label">งานทีม Film Production</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Case Study 7: Music Video -->
+    <div class="case-study fade-up" style="border-left:3px solid #D85A30;">
+      <div class="cs-header">
+        <div>
+          <div class="cs-meta">
+            <span class="cs-tag">Video Production</span>
+            <span class="cs-tag">Videographer</span>
+            <span class="cs-tag">Music Video</span>
+          </div>
+          <div class="cs-title">วีดีโอเพลง — Music Videographer</div>
+          <div class="cs-sub">รับบทบาท Videographer ในการถ่ายทำวีดีโอเพลง ดูแลการจัดกล้อง แสง และ Shot Composition เพื่อให้ได้ภาพที่เข้ากับอารมณ์ของเพลง</div>
+        </div>
+        <div class="cs-num">07</div>
+      </div>
+      <div class="cs-body">
+        <div class="cs-divider"></div>
+        <div class="cs-sections">
+          <div>
+            <div class="cs-section-title">บทบาท</div>
+            <div class="cs-section-text">Videographer — จัดกล้อง วางมุมถ่าย และดูแล Visual Tone ของวีดีโอให้เข้ากับอารมณ์ของเพลง</div>
+          </div>
+          <div>
+            <div class="cs-section-title">ความท้าทาย</div>
+            <div class="cs-section-text">ต้องแปลความรู้สึกของเพลงออกมาเป็นภาพ โดยไม่มี Script ตายตัว ต้องตัดสินใจ Shot ในพื้นที่จริง</div>
+          </div>
+          <div>
+            <div class="cs-section-title">เครื่องมือ</div>
+            <div class="cs-section-text">Canon Camera · Tripod & Handheld · Natural Lighting</div>
+          </div>
+        </div>
+        <div class="cs-outcomes">
+          <div class="outcome"><div class="outcome-num" style="color:#D85A30">MV</div><div class="outcome-label">วีดีโอเพลงที่ใช้งานจริง</div></div>
+          <div class="outcome"><div class="outcome-num" style="color:#D85A30">Outdoor</div><div class="outcome-label">ถ่ายทำ Location จริง</div></div>
+          <div class="outcome"><div class="outcome-num" style="color:#D85A30">Collab</div><div class="outcome-label">Collaboration กับศิลปิน</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Case Study 8: Photography -->
+    <div class="case-study fade-up" style="border-left:3px solid #0F6E56;">
+      <div class="cs-header">
+        <div>
+          <div class="cs-meta">
+            <span class="cs-tag">Photography</span>
+            <span class="cs-tag">Portrait</span>
+            <span class="cs-tag">Scenery</span>
+            <span class="cs-tag">Medical</span>
+          </div>
+          <div class="cs-title">Photography Portfolio — ผลงานถ่ายภาพ</div>
+          <div class="cs-sub">รวมผลงานถ่ายภาพในหลากหลายประเภท ทั้ง Portrait, Scenery, Food และ Medical Photography ที่สั่งสมมาตลอดช่วงการศึกษา</div>
+        </div>
+        <div class="cs-num">08</div>
+      </div>
+      <div class="cs-body">
+        <div class="cs-divider"></div>
+        <div class="cs-sections">
+          <div>
+            <div class="cs-section-title">ประเภทงาน</div>
+            <div class="cs-section-text">Portrait Photography, Scenery, Food Photography และ Medical Photography สำหรับสื่อการเรียนการสอน</div>
+          </div>
+          <div>
+            <div class="cs-section-title">จุดเด่น</div>
+            <div class="cs-section-text">มีทักษะถ่ายภาพ Medical ซึ่งหายากและต้องการความแม่นยำสูง ใช้จริงในสื่อการสอนของคณะ</div>
+          </div>
+          <div>
+            <div class="cs-section-title">เครื่องมือ</div>
+            <div class="cs-section-text">Canon DSLR · Sony Camera · Lightroom · Photoshop</div>
+          </div>
+        </div>
+        <div class="cs-outcomes">
+          <div class="outcome"><div class="outcome-num" style="color:#0F6E56">4</div><div class="outcome-label">ประเภทถ่ายภาพ</div></div>
+          <div class="outcome"><div class="outcome-num" style="color:#0F6E56">Medical</div><div class="outcome-label">ถ่ายภาพทางการแพทย์</div></div>
+          <div class="outcome"><div class="outcome-num" style="color:#0F6E56">Real</div><div class="outcome-label">ใช้งานจริงในสื่อการสอน</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Case Study 9: KMUTT Internship -->
+    <div class="case-study fade-up" style="border-left:3px solid #185FA5;">
+      <div class="cs-header">
+        <div>
+          <div class="cs-meta">
+            <span class="cs-tag">Medical Media</span>
+            <span class="cs-tag">3D Modeling</span>
+            <span class="cs-tag">Video Editing</span>
+            <span class="cs-tag">ฝึกงาน</span>
+          </div>
+          <div class="cs-title">ฝึกงาน KMUTT — Medical Media Production</div>
+          <div class="cs-sub">ฝึกงานด้าน Medical Media ที่ KMUTT ครอบคลุมตั้งแต่การสร้างหุ่นจำลอง ปั้น 3D โมเดล ตัดต่อวีดีโองานพิธีสำคัญ ไปจนถึงถ่ายภาพเบื้องหลังการทำงานจริง</div>
+        </div>
+        <div class="cs-num">09</div>
+      </div>
+      <div class="cs-body">
+        <div class="cs-divider"></div>
+        <div class="cs-sections">
+          <div>
+            <div class="cs-section-title">งานที่ทำ</div>
+            <div class="cs-section-text">หุ่นจำลองกายวิภาค, ปั้น 3D, จัดงานมุทิตาคาราวะ, ถ่ายงานคณะ, วาดภาพกระโหลก, ตัดต่อวีดีโอ, ลงสีงานระลึกแพทย์</div>
+          </div>
+          <div>
+            <div class="cs-section-title">งานพิเศษ</div>
+            <div class="cs-section-text">ตัดต่อวีดีโองานพระราชทานเพลิงศพอาจารย์ใหญ่ — งานที่ต้องการความละเอียดรอบคอบและความเคารพสูงสุด</div>
+          </div>
+          <div>
+            <div class="cs-section-title">บทบาท</div>
+            <div class="cs-section-text">Project Manager + Photographer + 3D Modeler + Video Editor</div>
+          </div>
+        </div>
+        <div class="cs-outcomes">
+          <div class="outcome"><div class="outcome-num" style="color:#185FA5">9+</div><div class="outcome-label">ประเภทงานที่รับผิดชอบ</div></div>
+          <div class="outcome"><div class="outcome-num" style="color:#185FA5">Real</div><div class="outcome-label">งานจริงระดับสถาบัน</div></div>
+          <div class="outcome"><div class="outcome-num" style="color:#185FA5">Multi</div><div class="outcome-label">หลายบทบาทในโปรเจกต์เดียว</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="exp">
+  <div class="section-tag">ประสบการณ์</div>
+  <h2>เส้นทาง<em>การทำงาน</em></h2>
+  <div class="exp-list fade-up">
+    <div class="exp-item">
+      <div class="exp-year">2024 - 2025 · 6 เดือน</div>
+      <div>
+        <div class="exp-role">ช่างภาพ — ถ่ายวิดีโอโฆษณา</div>
+        <div class="exp-company">STARIVER TRADING CO., LTD.</div>
+        <div class="exp-tags">
+          <span class="exp-tag">Photography</span>
+          <span class="exp-tag">Product Video</span>
+          <span class="exp-tag">Review Content</span>
+        </div>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-year">2023 · 6 เดือน</div>
+      <div>
+        <div class="exp-role">Camman Live Streaming & 3D Model</div>
+        <div class="exp-company">ฝึกงาน · Chulalongkorn University</div>
+        <div class="exp-tags">
+          <span class="exp-tag">Video Editing</span>
+          <span class="exp-tag">3D Modeling</span>
+          <span class="exp-tag">Live Streaming</span>
+          <span class="exp-tag">Event Organization</span>
+        </div>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-year">2023 - 2024 · 11 เดือน</div>
+      <div>
+        <div class="exp-role">Part-time Sale Executive</div>
+        <div class="exp-company">SPVi Public Company Limited</div>
+        <div class="exp-tags">
+          <span class="exp-tag">Customer Service</span>
+          <span class="exp-tag">Product Consulting</span>
+          <span class="exp-tag">After-sales Service</span>
+        </div>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-year">2022</div>
+      <div>
+        <div class="exp-role">Event Organizer</div>
+        <div class="exp-company">208WeeksOffTheRecord · จัดหาสถานที่และดูแลผลงาน</div>
+        <div class="exp-tags">
+          <span class="exp-tag">Event Management</span>
+          <span class="exp-tag">Art Direction</span>
+          <span class="exp-tag">Curation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-layout fade-up">
+    <div>
+      <div class="section-tag">ติดต่อ</div>
+      <h2>มา<em>ทำงาน</em><br>ด้วยกัน</h2>
+      <p class="contact-text" style="margin-top:1.5rem">พร้อมรับโปรเจกต์ใหม่และโอกาสในการทำงานเต็มเวลา ยินดีพูดคุยเสมอ</p>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div class="contact-detail">
+            <div class="contact-label">โทรศัพท์</div>
+            <div class="contact-val">092-514-4552</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-detail">
+            <div class="contact-label">ที่อยู่</div>
+            <div class="contact-val">ห้วยขวาง, กรุงเทพมหานคร</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-right">
+      <div class="available-badge">
+        <span class="available-dot"></span>
+        พร้อมรับงานตอนนี้
+      </div>
+      <a href="mailto:Nortbam18@gmail.com" class="big-email">Nortbam18@gmail.com</a>
+      <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:1.5rem;">
+        <a href="https://canva.link/lvhzc9h3dh10ccd" target="_blank" class="btn-primary" style="display:inline-block; text-align:center;">⬇ Photography Portfolio</a>
+        <a href="https://canva.link/8fm3krtvqc6fwnu" target="_blank" class="btn-primary" style="display:inline-block; text-align:center; background:var(--accent);">⬇ Portfolio</a>
+      </div>
+      <a href="mailto:Nortbam18@gmail.com" class="btn-primary" style="display:inline-block; text-align:center;">ส่งอีเมลหาฉัน</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2025 Preeyaporn Muangjai</span>
+  <span>UX/UI Designer · Bangkok, Thailand</span>
+</footer>
+
+<script>
+  // Animate fade-up elements when they enter the viewport
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Animate skill bars when skills section is visible
+  const skillObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.skill-fill').forEach(bar => {
+          bar.style.width = bar.style.width; // trigger reflow
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+
+  const skillsSection = document.getElementById('skills');
+  if (skillsSection) skillObserver.observe(skillsSection);
+</script>
+</body>
+</html>
